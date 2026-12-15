@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - `ctxmend check`: finds moved (`CM001`), deleted (`CM002`) and missing (`CM003`) paths, undefined scripts and targets (`CM004`) and Cursor/Copilot globs that match nothing (`CM005`).
@@ -17,4 +19,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Ignore comments: `ctxmend-ignore`, `ctxmend-ignore-next-line`, `ctxmend-ignore-file`.
 - GitHub Action and pre-commit hook.
 
-[Unreleased]: https://github.com/victorbarrera1/ctxmend/commits/develop
+[Unreleased]: https://github.com/victorbarrera1/ctxmend/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/victorbarrera1/ctxmend/releases/tag/v0.1.0
