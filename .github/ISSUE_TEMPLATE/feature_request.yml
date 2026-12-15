@@ -1,0 +1,21 @@
+name: Feature request
+description: A new file format, check or output.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes stale in your instruction files that ctxmend does not catch?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A snippet of the instruction file and what it should become.
+      render: markdown
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

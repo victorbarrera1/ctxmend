@@ -1,0 +1,6 @@
+# Add to .pre-commit-config.yaml in your repository.
+repos:
+  - repo: https://github.com/victorbarrera1/ctxmend
+    rev: v0.1.0
+    hooks:
+      - id: ctxmend
