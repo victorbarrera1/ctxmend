@@ -32,7 +32,7 @@ Linters that report broken paths already exist. ctxmend's difference is that it 
 |---|---|---|
 | `CM001` | A path that was **moved or renamed** | Rewritten to the new path, from git history |
 | `CM002` | A path that was **deleted** | Reported with the commit that deleted it |
-| `CM003` | A path that does not exist and never did | Closest match, as a guess |
+| `CM003` | A path that does not exist and never did, inside a folder that does (to avoid false alarms on example paths) | Closest match, as a guess |
 | `CM004` | An `npm`/`pnpm`/`yarn`/`bun` script, `make` target, `just` recipe or `task` that is not defined | Closest match, as a guess |
 | `CM005` | A Cursor `globs:` or Copilot `applyTo:` pattern that **matches no files**, so the rule silently never loads | Rewritten when the folder was renamed |
 
