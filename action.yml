@@ -1,0 +1,45 @@
+name: ctxmend
+description: Find stale paths, scripts and globs in AGENTS.md, CLAUDE.md, Cursor and Copilot rules, with fixes from git history.
+author: Victor Barrera
+branding:
+  icon: file-text
+  color: orange
+
+inputs:
+  args:
+    description: Extra arguments for `ctxmend check`, for example `--fail-on warning` or `--exclude 'examples/**'`.
+    required: false
+    default: ""
+  working-directory:
+    description: Directory to check. Defaults to the repository root.
+    required: false
+    default: "."
+  python-version:
+    description: Python version used to run ctxmend.
+    required: false
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        update-environment: false
+      id: python
+    - name: Install ctxmend
+      shell: bash
+      run: |
+        "${{ steps.python.outputs.python-path }}" -m venv "$RUNNER_TEMP/ctxmend-venv"
+        "$RUNNER_TEMP/ctxmend-venv/bin/python" -m pip install --quiet "$GITHUB_ACTION_PATH" 2>/dev/null \
+          || "$RUNNER_TEMP/ctxmend-venv/Scripts/python" -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Check agent instruction files
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        CTXMEND_ARGS: ${{ inputs.args }}
+      run: |
+        bin="$RUNNER_TEMP/ctxmend-venv/bin/ctxmend"
+        [ -x "$bin" ] || bin="$RUNNER_TEMP/ctxmend-venv/Scripts/ctxmend"
+        # shellcheck disable=SC2086
+        "$bin" check --format github $CTXMEND_ARGS

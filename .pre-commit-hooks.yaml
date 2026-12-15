@@ -1,0 +1,7 @@
+- id: ctxmend
+  name: ctxmend
+  description: Find stale paths, scripts and globs in coding-agent instruction files.
+  entry: ctxmend check
+  language: python
+  pass_filenames: false
+  always_run: true
